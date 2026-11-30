@@ -4,24 +4,24 @@ public class hanoi {
         String[][] board = new String[8][3];
         int numDisks = (int)(8 * Math.random() + 1);
         int currentRow = 7;
-        for (int disk = numDisks; disk >= < 1; row++){
+        for (int row = 0; row < board.length; row++){
             for (int col = 0; col < 3; col++){
                 board[row][col] = "0";
             }
         }
-        for(i = 1; i > numDisks; disk--){
-            board[currentRow] = String.valueOf(disk);
-            currentRow--;
+        int currow = board.length - 1; 
+        for (int disk = numDisks; disk >= 1; disk--) {
+           board[currow][0] = String.valueOf(disk);
+           currow--;
         }
-        board[1][0] = "1";
+        /* board[1][0] = "1";
         board[2][0] = "2";
         board[3][0] = "3"; 
         board[4][0] = "4";
         board[5][0] = "5";
         board[6][0] = "6";
-        board[7][0] = "7";
-        hanoi(7, 0, 1, 2, board);
-        
+        board[7][0] = "7"; */
+        hanoi(numDisks, 0, 1, 2, board); 
     }
     static String[][] hanoi(int num, int source, int destination, int auxiliary, String[][] board){
         
@@ -69,11 +69,36 @@ public class hanoi {
     }
 
     static void vis(String[][] board){
+        int maxWidth = board.length - 1;
         for (int row = 0; row < board.length; row++){
+            for(int column = 0; column < board[row].length; column++){
+                int diskSize = Integer.parseInt(board[row][column]);
+                String visual;
+                
+                if(diskSize == 0){
+                    visual = "|";
+                }
+                else{
+                    visual = "=".repeat(diskSize);
+                }
+                
+                  int totalPadding = Math.max(0, maxWidth - visual.length());
+                  int leftPad = totalPadding / 2;
+                  int rightPad = totalPadding - leftPad;
+
+                  System.out.print(" ".repeat(leftPad) + visual + " ".repeat(rightPad) + "   ");
+                
+            }
+            System.out.println();
+        }
+        
+        System.out.println();
+        
+            for (int row = 0; row < board.length; row++){
             for(int column = 0; column < board[row].length; column++){
                 System.out.print(board[row][column] + " ");
             }
             System.out.println();
-        }
     }
+}
 }
